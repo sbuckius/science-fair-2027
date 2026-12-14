@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuteness survey results</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff6fa;--card:#fff;--ink:#2d2633;--soft:#6e6275;--pink:#e8387f;--blue:#2f6fde;--line:#efd6e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,6vw,50px);color:var(--pink)}
+h2{font-size:28px;margin-top:40px}
+button,a.ghost{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--pink);color:#fff;flex-wrap:wrap}
+.top b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;flex:1}
+.top a{color:#fff;font-weight:800}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:800;min-height:48px}
+.ghost{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.small{font-size:14px;padding:4px 12px;min-height:34px}
+.note{font-size:15px;color:var(--soft)}
+.err{color:var(--pink);font-weight:800}
+input[type=text],select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.codeIn{font-family:Fredoka,sans-serif;font-size:28px;letter-spacing:.15em;text-transform:uppercase;width:220px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+@media(max-width:700px){.gate{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin:8px 0 10px}
+.stats b{display:block;font-family:Fredoka,sans-serif;font-size:52px;color:var(--pink);line-height:1}
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.rk{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;position:relative}
+.rk:first-child{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink)}
+.rk .n{position:absolute;top:6px;left:8px;font-family:Fredoka,sans-serif;font-size:22px;color:var(--pink)}
+.pic{background:#fff;border-radius:12px;aspect-ratio:300/380;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain}
+.ph{font-size:12px;color:var(--soft)}
+.rk b{display:block;font-family:Fredoka,sans-serif;font-size:30px;line-height:1.1;margin-top:4px}
+.rk .lbl{font-size:14px;font-weight:700}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--pink)}
+.chart{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:52px 14px 14px;position:relative}
+.chart .box{position:relative;height:360px}
+.chart .save{position:absolute;top:10px;right:10px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pr{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.pr h3{font-size:20px}
+.pr .row{display:grid;grid-template-columns:54px minmax(0,1fr) 46px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.pr .row .pic{border:1px solid var(--line);border-radius:8px}
+.pr .win{font-weight:800}
+.quotes{list-style:none;padding:0;columns:2 280px;gap:14px}
+.quotes li{break-inside:avoid;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top"><b>Cuteness survey results</b><a href="index.html">About</a><a href="survey.html">Survey</a></div>
+<main class="wrap" id="app"><p class="note">Loading…</p></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+// ===== SETTINGS (same as survey.html) =====
+const FIREBASE_CONFIG={
+ apiKey:"AIzaSyBtGtZ9vkDCraCUdwKgDovmxqqysVrX05w",
+ authDomain:"digitalselfquilt.firebaseapp.com",
+ databaseURL:"https://digitalselfquilt-default-rtdb.firebaseio.com",
+ projectId:"digitalselfquilt",
+ storageBucket:"digitalselfquilt.firebasestorage.app",
+ messagingSenderId:"902474023892",
+ appId:"1:902474023892:web:1258a3d078c7c2ee734c41",
+ measurementId:"G-VQJDG5X9T2"
+};
+const COL={responses:'cuteSurvey_responses',config:'cuteSurvey_config',used:'cuteSurvey_used'};
+// ==========================================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const RQ=[['cute','Cute'],['care','Take care of it'],['friendly','Friendly'],['toy','Buy the toy'],['book','Read the book']];
+const AGES=['3 to 6','7 to 11','12 to 15','16 to 17','18 to 44','45 and up'];
+const COLORS=['#e8387f','#2f6fde','#2a9d6f','#f5a623','#7b4fd6','#13a3b5','#c2410c','#8d8194'];
+const okSrc=s=>/^(images\/|https:\/\/)[^"'<>\s]+$/.test(String(s||''));
+const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+let db=null,auth=null,user=null,team=false,unlocked=false,cfg={drawings:[]},ALL=[],fAge='all',fPet='all',charts=[],unsub=null;
+
+function info(id){const d=cfg.drawings.find(x=>x.id===id);if(d)return d;for(const r of ALL){const x=(r.drawings||[]).find(x=>x.id===id);if(x)return x}return {id,code:'?',label:id,feature:''}}
+function pic(id){const d=cfg.drawings.find(x=>x.id===id);return `<div class="pic">${d&&okSrc(d.src)?`<img alt="${esc(d.label)}" src="${esc(d.src)}">`:'<span class="ph">no picture</span>'}</div>`}
+const avg=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+const f2=x=>x==null?'':x.toFixed(1);
+
+function gate(note){
+ const saved=(()=>{try{return localStorage.getItem('cuteSurveyMyCode')||''}catch{return ''}})();
+ app.innerHTML=`<h1>See the results</h1><p>Results open for people who have finished the survey. Use the code from your slip.</p>
+ <div class="gate"><div class="panel"><h3>I took the survey</h3><p><label for="code">My code:</label></p><div class="opts"><input type="text" id="code" class="codeIn" value="${esc(saved)}" autocomplete="off" maxlength="8"><button class="btn" id="useCode">Show results</button></div><p id="gmsg" class="err">${esc(note||'')}</p>
+ <p class="note">Haven't taken it yet? <a href="survey.html">Take the survey first</a>.</p></div>
+ <div class="panel"><h3>Science team</h3><p>Sign in to see everything and download the spreadsheet.</p><button class="ghost" id="signIn">Sign in with Google</button></div></div>`;
+}
+async function tryCode(code){
+ code=cleanCode(code);if(!code)return gate('Type your code first.');
+ try{const u=await db.collection(COL.used).doc(code).get();
+  if(!u.exists)return gate('That code hasn\'t finished the survey yet. Results open after you answer.');
+  try{localStorage.setItem('cuteSurveyMyCode',code)}catch{}
+  unlocked=true;load()}catch{gate('Could not check the code. Check the internet connection.')}
+}
+async function load(){
+ app.innerHTML='<p class="note">Loading answers…</p>';
+ try{const s=await db.collection(COL.config).doc('main').get();if(s.exists){const x=s.data()||{};cfg={drawings:(Array.isArray(x.drawings)?x.drawings:[]).filter(d=>d&&typeof d.id==='string')}}}catch{}
+ if(unsub)unsub();
+ const t=setTimeout(()=>{if(!ALL.length)app.innerHTML='<p class="note">Still loading. The connection may be slow.</p>'},10000);
+ unsub=db.collection(COL.responses).limit(2000).onSnapshot(s=>{clearTimeout(t);ALL=s.docs.map(d=>d.data()).filter(r=>r&&typeof r==='object');render()},
+  e=>{clearTimeout(t);app.innerHTML=`<p class="err">Could not load the answers${e&&e.code==='permission-denied'?': your Firestore rules don\'t allow reading them.':'.'}</p>`});
+}
+function render(){
+ charts.forEach(c=>c.destroy());charts=[];
+ const rows=ALL.filter(r=>(fAge==='all'||r.age===fAge)&&(fPet==='all'||(fPet==='yes'?r.pet&&r.pet!=='No pet':r.pet==='No pet')));
+ const ids=[...new Set(rows.flatMap(r=>Object.keys(r.ratings||{})))];
+ const val=(id,q,rs=rows)=>avg(rs.map(r=>r.ratings?.[id]?.[q]).filter(x=>typeof x==='number'));
+ const stat=ids.map(id=>({id,d:info(id),n:rows.filter(r=>typeof r.ratings?.[id]?.cute==='number').length,...Object.fromEntries(RQ.map(([q])=>[q,val(id,q)]))})).sort((a,b)=>(b.cute??0)-(a.cute??0));
+ const pk=new Map();for(const r of rows)for(const[k,p]of Object.entries(r.pairs||{})){if(!pk.has(k))pk.set(k,{name:p.feature||k,c:{},t:0});const e=pk.get(k);for(const id of p.shown||[])e.c[id]=e.c[id]||0;e.c[p.choice]=(e.c[p.choice]||0)+1;e.t++}
+ const favs={};for(const r of rows)if(r.fav)favs[r.fav]=(favs[r.fav]||0)+1;
+ const said=rows.filter(r=>typeof r.why==='string'&&r.why.trim());
+ const lbl=s=>`${s.d.code} ${s.d.label}`;
+ app.innerHTML=`
+ ${team?`<p class="note">Signed in as ${esc(user.email)} · <button class="ghost small" id="csv">Download spreadsheet (CSV)</button> <button class="ghost small" id="signOut">Sign out</button></p>`:''}
+ <h1>What makes a drawing cute?</h1>
+ <div class="stats"><div><b>${rows.length}</b>people${rows.length!==ALL.length?` (of ${ALL.length})`:''}</div><div><b>${stat.length}</b>drawings rated</div><div><b>${pk.size}</b>side-by-side tests</div></div>
+ <div class="opts"><select id="fAge" aria-label="Age group"><option value="all">All ages</option>${AGES.map(a=>`<option ${fAge===a?'selected':''}>${a}</option>`).join('')}</select>
+ <select id="fPet" aria-label="Pets"><option value="all">Everyone</option><option value="yes" ${fPet==='yes'?'selected':''}>Has a pet</option><option value="no" ${fPet==='no'?'selected':''}>No pet</option></select>
+ <span class="note">Updates live as people finish the survey.</span></div>
+ ${rows.length?`
+ <h2>Cutest to least cute</h2><p class="note">Average cuteness rating, 1 to 5.</p>
+ <div class="rank">${stat.map((s,i)=>`<div class="rk"><span class="n">${i+1}</span>${pic(s.id)}<b>${f2(s.cute)}</b><div class="lbl">${esc(s.d.label)}</div><div class="note">${esc(s.d.code)} · ${s.n} ratings</div><div class="meter"><i style="width:${(s.cute??0)/5*100}%"></i></div></div>`).join('')}</div>
+
+ <h2>Which is cuter? Side by side</h2>
+ <div class="pairs">${[...pk.values()].map(e=>{const ent=Object.entries(e.c).sort((a,b)=>b[1]-a[1]);const top=ent[0]?.[1];
+  return `<div class="pr"><h3>${esc(e.name)}</h3>${ent.map(([id,n])=>`<div class="row ${n===top?'win':''}">${id==='same'?'<div class="pic"><span class="ph">same</span></div>':pic(id)}<div>${id==='same'?'They look the same':esc(info(id).label)}<div class="meter"><i style="width:${e.t?n/e.t*100:0}%;background:${id==='same'?'#8d8194':'var(--blue)'}"></i></div></div><span>${e.t?Math.round(n/e.t*100):0}%</span></div>`).join('')}<div class="note">${e.t} votes</div></div>`}).join('')}</div>
+
+ <h2>All five ratings for each drawing</h2>
+ <div class="chart"><button class="ghost small save" data-c="0">Save picture</button><div class="box"><canvas id="c0"></canvas></div></div>
+
+ <div class="two">
+  <div><h2>Cute vs. want the toy</h2><p class="note">Each dot is one drawing.</p><div class="chart"><button class="ghost small save" data-c="1">Save picture</button><div class="box"><canvas id="c1"></canvas></div></div></div>
+  <div><h2>Who answered</h2><p class="note">People in each age group.</p><div class="chart"><button class="ghost small save" data-c="2">Save picture</button><div class="box"><canvas id="c2"></canvas></div></div></div>
+ </div>
+
+ <h2>Cuteness by age group</h2><p class="note">Do kids and grown-ups agree? Average cuteness rating for each age group.</p>
+ <div class="chart"><button class="ghost small save" data-c="3">Save picture</button><div class="box"><canvas id="c3"></canvas></div></div>
+
+ <h2>Favorite drawings</h2>
+ <div class="chart"><button class="ghost small save" data-c="4">Save picture</button><div class="box" style="height:300px"><canvas id="c4"></canvas></div></div>
+
+ <h2>What makes it cute? In their own words</h2>
+ <ul class="quotes">${said.map(r=>`<li>${esc(r.why)}<div class="note">about ${esc(info(r.fav).label)}, age ${esc(r.age)}</div></li>`).join('')}</ul>`
+ :'<p>No answers yet for this group.</p>'}`;
+ if(!rows.length||!window.Chart)return;
+ Chart.defaults.animation=false;Chart.defaults.font.family='Nunito, sans-serif';Chart.defaults.font.size=13;Chart.defaults.color='#2d2633';
+ const scale5={min:0,max:5,ticks:{stepSize:1}};
+ charts[0]=new Chart($('#c0'),{type:'bar',data:{labels:stat.map(lbl),datasets:RQ.map(([q,name],i)=>({label:name,data:stat.map(s=>s[q]),backgroundColor:COLORS[i]}))},options:{maintainAspectRatio:false,scales:{y:{...scale5,title:{display:true,text:'Average rating (1 to 5)'}}}}});
+ charts[1]=new Chart($('#c1'),{type:'scatter',data:{datasets:[{label:'Drawings',data:stat.filter(s=>s.cute!=null&&s.toy!=null).map(s=>({x:s.cute,y:s.toy,l:lbl(s)})),backgroundColor:COLORS[0],pointRadius:8}]},
+  options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw.l}: cute ${f2(c.raw.x)}, toy ${f2(c.raw.y)}`}}},scales:{x:{...scale5,title:{display:true,text:'Cuteness rating'}},y:{...scale5,title:{display:true,text:'Want to buy the toy'}}}}});
+ charts[2]=new Chart($('#c2'),{type:'bar',data:{labels:AGES,datasets:[{label:'People',data:AGES.map(a=>ALL.filter(r=>r.age===a).length),backgroundColor:COLORS[1]}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Number of people'}}}}});
+ const groups=AGES.filter(a=>ALL.some(r=>r.age===a));
+ const byAge=a=>ALL.filter(r=>r.age===a&&(fPet==='all'||(fPet==='yes'?r.pet&&r.pet!=='No pet':r.pet==='No pet')));
+ charts[3]=new Chart($('#c3'),{type:'bar',data:{labels:stat.map(lbl),datasets:groups.map((a,i)=>({label:'Age '+a,data:stat.map(s=>val(s.id,'cute',byAge(a))),backgroundColor:COLORS[i%COLORS.length]}))},options:{maintainAspectRatio:false,scales:{y:{...scale5,title:{display:true,text:'Average cuteness (1 to 5)'}}}}});
+ const fl=Object.entries(favs).sort((a,b)=>b[1]-a[1]);
+ charts[4]=new Chart($('#c4'),{type:'bar',data:{labels:fl.map(([id])=>`${info(id).code} ${info(id).label}`),datasets:[{label:'Picked as favorite',data:fl.map(([,n])=>n),backgroundColor:COLORS[0]}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Number of people'}}}}});
+}
+const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'x';
+function csv(rows){
+ const ids=[...new Set(rows.flatMap(r=>Object.keys(r.ratings||{})))];
+ const pks=[...new Set(rows.flatMap(r=>Object.keys(r.pairs||{})))];
+ const qs=['cute','care','friendly','age','toy','book','pos'];
+ const head=['code','started_at','finished_at','smiley_faces','age_group','gender','gender_written','pet','cares_for_baby'];
+ for(const id of ids){const d=info(id);for(const q of qs)head.push(`${d.code}_${slug(d.label)}_${q==='pos'?'order':q}`)}
+ for(const k of pks)head.push(`pair_${slug(k)}_choice`,`pair_${slug(k)}_order_shown`,`pair_${slug(k)}_question_number`);
+ head.push('favorite','favorite_code','what_makes_it_cute');
+ const lab=id=>id==='same'?'same':info(id).label;
+ const lines=rows.map(r=>{const o=[r.id,r.startedAt,r.finishedAt,r.smiley?'yes':'no',r.age,(r.gender||[]).join('; '),r.genderOther,r.pet,r.baby];
+  for(const id of ids)for(const q of qs)o.push(r.ratings?.[id]?.[q]??'');
+  for(const k of pks){const p=r.pairs?.[k];o.push(p?lab(p.choice):'',p?(p.shown||[]).map(lab).join(' | '):'',p?.pos??'')}
+  o.push(r.fav?lab(r.fav):'',r.fav?info(r.fav).code:'',r.why);return o});
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ return [head,...lines].map(l=>l.map(cell).join(',')).join('\n');
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dl(href,name){const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+
+app.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='useCode')return tryCode($('#code').value);
+ if(b.id==='signIn'){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(err){gate('Sign-in did not finish: '+(err?.message||'try again'))}return}
+ if(b.id==='signOut'){await auth.signOut();team=false;unlocked=false;if(unsub)unsub();return gate()}
+ if(b.id==='csv'){const u=URL.createObjectURL(new Blob(['﻿'+csv(ALL)],{type:'text/csv'}));dl(u,`cuteness-survey-${today()}.csv`);setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+ if(b.classList.contains('save')){const c=charts[+b.dataset.c];if(!c)return;
+  const src=c.canvas,k=document.createElement('canvas');k.width=src.width;k.height=src.height;const g=k.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,k.width,k.height);g.drawImage(src,0,0);
+  dl(k.toDataURL('image/png'),`cuteness-chart-${+b.dataset.c+1}.png`)}
+});
+app.addEventListener('keydown',e=>{if(e.target.id==='code'&&e.key==='Enter')tryCode(e.target.value)});
+app.addEventListener('change',e=>{if(e.target.id==='fAge'){fAge=e.target.value;render()}if(e.target.id==='fPet'){fPet=e.target.value;render()}});
+
+try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth();
+ let first=true;
+ auth.onAuthStateChanged(async u=>{user=u;
+  if(u){team=true;unlocked=true;return load()}
+  team=false;
+  if(first){first=false;const saved=(()=>{try{return localStorage.getItem('cuteSurveyMyCode')}catch{return ''}})();if(saved)return tryCode(saved)}
+  if(!unlocked)gate()});
+}catch(e){app.innerHTML='<p class="err">Could not connect to Firebase. Check the internet connection and the settings at the top of this file.</p>'}
+}
+</script>
+</body></html>

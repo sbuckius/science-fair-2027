@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cuteness Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6fa;--card:#fff;--ink:#2d2633;--soft:#6e6275;--pink:#e8387f;--blue:#2f6fde;--line:#efd6e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(44px,8vw,72px);color:var(--pink)}
+h2{font-size:30px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{padding:12px 16px;background:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;padding:10px 0 30px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{max-width:260px;margin:auto}}
+.art{background:#fff;border:3px solid var(--line);border-radius:28px;aspect-ratio:300/380;display:grid;place-items:center}
+.art svg{width:100%;height:100%}
+.lead{font-size:21px;max-width:32em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{background:var(--pink);color:#fff;border-radius:999px;padding:14px 30px;font-weight:800;text-decoration:none;min-height:52px;display:inline-flex;align-items:center}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:12px 26px;font-weight:800;text-decoration:none;min-height:52px;display:inline-flex;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-size:20px;margin-bottom:8px}
+.steps b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+.band{background:var(--card);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin:40px 0;padding:30px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.note{font-size:15px;color:var(--soft)}
+footer{color:var(--soft);font-size:15px}
+</style></head><body>
+<div class="top">The Cuteness Project</div>
+<main class="wrap">
+<section class="hero">
+ <div>
+  <h1>What makes a drawing cute?</h1>
+  <p class="lead">We are scientists studying why some cartoon characters look cuter than others. We made a set of drawings and we want to know what <i>you</i> think of them.</p>
+  <div class="btns"><a class="btn" href="survey.html">Take the survey</a><a class="ghost" href="results.html">See the results</a></div>
+  <p class="note">You need the code from your slip to take the survey. The results open after you finish.</p>
+ </div>
+ <div class="art"><svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="cartoon character"><path d="M128.0 319.0L128.0 350.0" stroke="#2d2633" stroke-width="17" stroke-linecap="round"/><path d="M128.0 319.0L128.0 350.0" stroke="#ffd3b8" stroke-width="9" stroke-linecap="round"/><path d="M172.0 319.0L172.0 350.0" stroke="#2d2633" stroke-width="17" stroke-linecap="round"/><path d="M172.0 319.0L172.0 350.0" stroke="#ffd3b8" stroke-width="9" stroke-linecap="round"/><ellipse cx="122.75" cy="353" rx="15" ry="9" fill="#ffd3b8" stroke="#2d2633" stroke-width="4"/><ellipse cx="177.25" cy="353" rx="15" ry="9" fill="#ffd3b8" stroke="#2d2633" stroke-width="4"/><path d="M114.0 258.3L82.1 304.6" stroke="#2d2633" stroke-width="17" stroke-linecap="round"/><path d="M114.0 258.3L82.1 304.6" stroke="#ffd3b8" stroke-width="9" stroke-linecap="round"/><path d="M186.0 258.3L217.9 304.6" stroke="#2d2633" stroke-width="17" stroke-linecap="round"/><path d="M186.0 258.3L217.9 304.6" stroke="#ffd3b8" stroke-width="9" stroke-linecap="round"/><ellipse cx="150" cy="275.5" rx="50" ry="57.5" fill="#ffd3b8" stroke="#2d2633" stroke-width="4"/><ellipse cx="150" cy="167.6" rx="65.10000000000001" ry="70" fill="#ffd3b8" stroke="#2d2633" stroke-width="4"/><circle cx="123.96" cy="162" r="7.7" fill="#2d2633"/><circle cx="121.64999999999999" cy="159.305" r="2.464" fill="#fff"/><circle cx="176.04000000000002" cy="162" r="7.7" fill="#2d2633"/><circle cx="173.73000000000002" cy="159.305" r="2.464" fill="#fff"/><ellipse cx="150" cy="185.79999999999998" rx="6" ry="4.5" fill="#e0846f"/><path d="M141 197.7Q150 204.7 159 197.7" fill="none" stroke="#2d2633" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+</section>
+
+<h2>What you will do</h2>
+<ol class="steps">
+ <li><b>Type your code</b>Each person gets their own code from a paper slip. A code works one time.</li>
+ <li><b>Tell us about you</b>Your age group, gender, and whether you have a pet. We never ask for your name.</li>
+ <li><b>Rate the drawings</b>Look at each character and answer a few quick questions, with numbers or smiley faces.</li>
+ <li><b>Pick the cuter one</b>Look at drawings side by side and choose which one you think is cuter.</li>
+ <li><b>See the results</b>When you finish, you can see graphs of what everyone answered so far.</li>
+</ol>
+
+<div class="band"><div class="wrap cols" style="padding-top:0;padding-bottom:0">
+ <div><h2>Why we are doing this</h2><p>Scientists have found that some features make faces look cute to people, and that cute things make us want to take care of them. We want to find out which features matter most in a cartoon character, and whether people of different ages agree.</p></div>
+ <div><h2>Good to know</h2><p>It takes about 10 minutes. There are no right or wrong answers, so go with your first feeling. Please don't talk about your answers with others until they finish too. Your answers are anonymous.</p></div>
+</div></div>
+
+<footer>
+ <!-- Edit this line with your names, school or science fair -->
+ <p>A science fair project by our student scientists.</p>
+ <p class="note">Science team: set up drawings and codes from the bottom of the <a href="survey.html">survey page</a>.</p>
+</footer>
+</main>
+</body></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuteness survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6fa,#1d1420);--card:light-dark(#fff,#2a1f2e);--ink:light-dark(#2d2633,#f6eef7);--soft:light-dark(#6e6275,#bfb0c6);--pink:#e8387f;--blue:#2f6fde;--line:light-dark(#efd6e3,#4a3850)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h2{font-size:30px}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:800;min-height:48px}
+.btn:disabled{opacity:.35;cursor:default}
+.ghost{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;color:inherit}
+.pic{background:#fff;border-radius:22px;border:3px solid var(--line);display:grid;place-items:center;aspect-ratio:300/380;overflow:hidden}
+.pic svg,.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.code{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.note{font-size:15px;color:var(--soft)}
+.err{color:var(--pink);font-weight:800}
+.center{text-align:center}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--pink);color:#fff}
+.top b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
+.bar{flex:1;height:12px;background:#ffffff55;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+#stepn{font-weight:800;font-size:15px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:36px;align-items:center;padding:20px 0}
+.hero h1{font-size:clamp(40px,7vw,58px);color:var(--pink)}
+.hero p{max-width:34em}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero .pic{max-width:230px;margin:auto}}
+.codeIn{font-family:Fredoka,sans-serif;font-size:28px;letter-spacing:.15em;text-transform:uppercase;max-width:220px;text-align:center}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:16px;border-top:2px solid var(--line);color:var(--soft);font-size:15px;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;margin:14px 0;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--pink)}
+.q{margin:0 0 20px}
+.q>p{margin:0 0 8px;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;min-height:48px;font-weight:700}
+.opt[aria-pressed=true]{border-color:var(--pink);background:var(--pink);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:440px}
+.scale .opt{padding:6px;font-size:20px}
+.scale svg{width:40px;height:40px;display:block;margin:auto}
+.ends{display:flex;justify-content:space-between;gap:10px;max-width:440px;font-size:13px;color:var(--soft);margin-top:4px}
+.rate{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:30px;align-items:start}
+.rate>div:first-child{position:sticky;top:12px}
+@media(max-width:700px){.rate{grid-template-columns:1fr}.rate>div:first-child{position:static}.rate .pic{max-width:240px;margin:auto}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:0 auto}
+.pair button,.favs button{background:none;border:0;padding:0}
+.pair button[aria-pressed=true] .pic,.favs button[aria-pressed=true] .pic{border-color:var(--pink);box-shadow:0 0 0 4px var(--pink)}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:16px;width:100%;max-width:520px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=number]{width:100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:16px}
+.cardv{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;font-size:14px}
+.cardv .pic{border-width:2px;border-radius:12px}
+.cardv .chk{margin:6px 0}
+.small{font-size:14px;padding:4px 12px;min-height:36px}
+.lab{display:block;font-size:13px;color:var(--soft);margin-top:6px}.lab input{font-size:15px;padding:6px 8px;margin-top:2px}
+.drop{display:grid;place-items:center;border:3px dashed var(--pink);border-radius:18px;padding:28px;text-align:center;font-weight:800;color:var(--pink);cursor:pointer;background:var(--card)}
+.drop.over{background:var(--pink);color:#fff}
+.ph{color:var(--soft);font-size:14px}
+.fs{list-style:none;padding:0;margin:12px 0}.fs li{padding:4px 0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:22px 0}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.slip{border:2px dashed #999;border-radius:10px;padding:12px;text-align:center;background:#fff;color:#222}
+.slip b{display:block;font-family:Fredoka,sans-serif;font-size:30px;letter-spacing:.12em;color:#e8387f}
+.slip small{display:block;font-size:11px;word-break:break-all}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.codes span{font-family:Fredoka,sans-serif;padding:2px 8px;border-radius:8px;border:1px solid var(--line);font-size:14px}
+.codes span.used{background:var(--line);text-decoration:line-through;color:var(--soft)}
+@media print{body{background:#fff}.top,.noprint,.nav{display:none!important}.wrap{padding:0}.slips{grid-template-columns:repeat(3,1fr)}.slip{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div class="top noprint"><b>Cuteness survey</b><div class="bar"><i id="prog"></i></div><span id="stepn"></span></div>
+
+<main class="wrap" id="app">
+<section class="hero">
+ <div>
+  <h1>How cute is it?</h1>
+  <p>A science survey about cartoon drawings. You'll look at some characters, answer a few questions about each one, and pick the cuter of two drawings. There are no right or wrong answers.</p>
+  <p style="margin-bottom:6px"><label for="code"><b>Type the code from your slip:</b></label></p>
+  <input type="text" id="code" class="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8">
+  <p id="codeMsg" class="err"></p>
+  <button class="btn" id="start">Start the survey</button>
+  <label class="chk"><input type="checkbox" id="practice"> Practice run (no code needed, answers won't be saved)</label>
+  <p class="note" id="status">Connecting…</p>
+ </div>
+ <div class="pic" id="heroPic"></div>
+</section>
+<div class="foot"><span>For the science team:</span><button class="ghost" id="goSetup">Set up drawings and codes</button><a class="ghost" href="index.html">About the project</a><a class="ghost" href="results.html">Results page</a></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+// ===== SETTINGS =====
+const FIREBASE_CONFIG={
+ apiKey:"AIzaSyBtGtZ9vkDCraCUdwKgDovmxqqysVrX05w",
+ authDomain:"digitalselfquilt.firebaseapp.com",
+ databaseURL:"https://digitalselfquilt-default-rtdb.firebaseio.com",
+ projectId:"digitalselfquilt",
+ storageBucket:"digitalselfquilt.firebasestorage.app",
+ messagingSenderId:"902474023892",
+ appId:"1:902474023892:web:1258a3d078c7c2ee734c41",
+ measurementId:"G-VQJDG5X9T2"
+};
+const COL={responses:'cuteSurvey_responses',config:'cuteSurvey_config',codes:'cuteSurvey_codes',used:'cuteSurvey_used'};
+// =====================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app'),WELCOME=app.innerHTML;
+const INK='#2d2633';
+const RQ=[
+ {id:'cute',t:'How cute is this face?',lo:'not cute at all',hi:'super cute'},
+ {id:'care',t:'How much would you want to take care of it or protect it?',lo:'not at all',hi:'a lot'},
+ {id:'friendly',t:'How friendly does it look?',lo:'not friendly',hi:'very friendly'},
+ {id:'age',t:'How old does this character seem?',opts:['baby','kid','teenager','grown-up']},
+ {id:'toy',t:'Would you want to buy a toy that looked like this?',lo:'definitely not',hi:'definitely yes'},
+ {id:'book',t:'Would you want to read a book with a character that looked like this?',lo:'definitely not',hi:'definitely yes'}];
+const AGES=['3 to 6','7 to 11','12 to 15','16 to 17','18 to 44','45 and up'];
+const GENDERS=['Girl / woman','Boy / man','Nonbinary','Transgender','Genderfluid','Agender','Two-Spirit','Questioning','Another gender','Prefer not to say'];
+const PETS=['No pet','Cat','Dog','Other pet','More than one kind'];
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+let cfg={drawings:[]},db=null,auth=null,user=null,ready=false,view='home',removed=new Set();
+let R=null,steps=null,si=0,practice=false,codes=[],usedSet=new Set();
+
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const D=id=>cfg.drawings.find(d=>d.id===id);
+const okSrc=s=>/^(images\/|https:\/\/)[^"'<>\s]+$/.test(String(s||''));
+const usable=()=>cfg.drawings.filter(d=>okSrc(d.src));
+const fkey=s=>String(s||'').trim().toLowerCase();
+function features(list=usable()){const m=new Map();for(const d of list){const k=fkey(d.feature);if(!k)continue;if(!m.has(k))m.set(k,{name:d.feature.trim(),ds:[]});m.get(k).ds.push(d)}return [...m.values()]}
+function pic(d){const src=d&&(d._preview||(okSrc(d.src)?d.src:''));return `<div class="pic">${src?`<img alt="character drawing" src="${esc(src)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'Picture not found in the images folder'}))">`:'<span class="ph">No picture yet</span>'}</div>`}
+function smile(n){const c=(n-3)*5;return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ffd54a" stroke="${INK}" stroke-width="2.5"/><circle cx="17" cy="19" r="2.8" fill="${INK}"/><circle cx="31" cy="19" r="2.8" fill="${INK}"/><path d="M14 ${32-c*.3}Q24 ${32+c} 34 ${32-c*.3}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`}
+function opt(g,v,label,on,aria){return `<button class="opt" data-g="${g}" data-v="${esc(v)}" aria-pressed="${!!on}"${aria?` aria-label="${esc(aria)}"`:''}>${label}</button>`}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const PK='cuteSurveyPending2',DONE='cuteSurveyDone';
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function newCode(){const used=new Set(cfg.drawings.map(d=>d.code));const free=[];for(let i=1;i<100;i++){const c='D'+String(i).padStart(2,'0');if(!used.has(c))free.push(c)}return free[Math.floor(Math.random()*free.length)]||'D'+newId().slice(-3)}
+const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+
+// ---------- Welcome ----------
+function home(){
+ view='home';steps=null;R=null;app.innerHTML=WELCOME;
+ const first=cfg.drawings.find(d=>!fkey(d.feature)&&okSrc(d.src))||usable()[0];
+ $('#heroPic').innerHTML=first?pic(first).replace(/^<div class="pic">|<\/div>$/g,''):smile(5);
+ $('#prog').style.width='0';$('#stepn').textContent='';status();
+}
+function status(){const s=$('#status');if(!s)return;if(!ready){s.textContent='Connecting…';return}
+ if(!db){s.textContent='The survey can\'t reach the internet right now. Practice runs still work.';return}
+ if(!usable().length){s.textContent='No drawings yet. The science team needs to add them first.';$('#start').disabled=true;return}
+ $('#start').disabled=false;
+ const p=lsGet(PK).length;s.textContent=p?`${p} answer set${p>1?'s are':' is'} waiting to upload from this device.`:''}
+
+async function start(){
+ const m=$('#codeMsg');practice=$('#practice').checked;
+ let code='';
+ if(!practice){
+  code=cleanCode($('#code').value);
+  if(!code){m.textContent='Type the code from your slip first.';return}
+  if(!db){m.textContent='The survey can\'t reach the internet right now.';return}
+  if(lsGet(DONE).includes(code)||lsGet(PK).some(r=>r.id===code)){m.textContent='That code has already been used. Each code works one time.';return}
+  m.textContent='';$('#status').textContent='Checking your code…';$('#start').disabled=true;
+  try{const[c,u]=await Promise.all([db.collection(COL.codes).doc(code).get(),db.collection(COL.used).doc(code).get()]);
+   if(!c.exists){m.textContent='That code isn\'t on our list. Check the letters and try again.';status();$('#start').disabled=false;return}
+   if(u.exists){m.textContent='That code has already been used. Each code works one time.';status();$('#start').disabled=false;return}
+  }catch(e){m.textContent='Could not check the code. Check the internet connection and try again.';status();$('#start').disabled=false;return}
+ }
+ const rated=usable().filter(d=>d.rated),fs=features();
+ if(!rated.length&&!fs.length)return;
+ view='survey';
+ R={id:code||'practice-'+newId(),startedAt:new Date().toISOString(),practice,smiley:false,age:'',gender:[],genderOther:'',pet:'',baby:'',ratings:{},pairs:{},fav:'',why:'',
+  drawings:usable().map(d=>({id:d.id,code:d.code,label:d.label,feature:d.feature}))};
+ steps=[{t:'about'},...shuffle(rated).map((d,i)=>({t:'rate',id:d.id,pos:i+1})),...shuffle(fs).map((f,i)=>({t:'pair',key:fkey(f.name),name:f.name,shown:shuffle(f.ds.map(d=>d.id)),pos:i+1}))];
+ if(rated.length)steps.push({t:'fav'});
+ si=0;show();
+}
+
+// ---------- Survey screens ----------
+function about(){
+ const grp=(g,list,cur)=>`<div class="opts">${list.map(x=>opt(g,x,esc(x),Array.isArray(cur)?cur.includes(x):cur===x)).join('')}</div>`;
+ return `<h2>About you</h2>
+ <div class="q"><p>1. How old are you?</p>${grp('age',AGES,R.age)}</div>
+ <div class="q"><p>2. What is your gender? <span class="note">(pick any that fit)</span></p>${grp('gender',GENDERS,R.gender)}
+  <div id="gOther" ${R.gender.includes('Another gender')?'':'hidden'}><p class="note" style="margin:10px 0 4px">Write your gender here:</p><input type="text" id="gOtherIn" value="${esc(R.genderOther)}"></div></div>
+ <div class="q"><p>3. Do you have a pet?</p>${grp('pet',PETS,R.pet)}</div>
+ <div class="q"><p>4. Do you take care of a baby or young child at home?</p>${grp('baby',['Yes','No'],R.baby)}</div>
+ <label class="chk"><input type="checkbox" id="smiley" ${R.smiley?'checked':''}> Use smiley faces instead of numbers</label>`;
+}
+function rate(st){
+ const d=D(st.id),r=R.ratings[st.id]||(R.ratings[st.id]={pos:st.pos});
+ return `<div class="rate"><div>${pic(d)}<div class="code">Drawing ${esc(d.code)}</div></div><div>${RQ.map((q,i)=>`<div class="q"><p>${i+5}. ${esc(q.t)}</p>${q.opts
+  ?`<div class="opts">${q.opts.map(o=>opt('r:'+q.id,o,esc(o),r[q.id]===o)).join('')}</div>`
+  :`<div class="scale">${[1,2,3,4,5].map(n=>opt('r:'+q.id,n,R.smiley?smile(n):n,r[q.id]===n,`${n} out of 5`)).join('')}</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`}</div>`).join('')}</div></div>`;
+}
+function pair(st){
+ const cur=R.pairs[st.key]?.choice,n=st.shown.length;
+ return `<h2 class="center">Which one is ${n>2?'the cutest':'cuter'}?</h2><div class="pair" style="grid-template-columns:repeat(${Math.min(n,3)},minmax(0,1fr));max-width:${n>2?900:640}px">${st.shown.map(id=>{const d=D(id);return `<button data-g="pair" data-v="${esc(id)}" aria-pressed="${cur===id}">${pic(d)}<div class="code">Drawing ${esc(d.code)}</div></button>`}).join('')}</div>
+ <div class="center" style="margin-top:16px">${opt('pair','same','They look the same to me',cur==='same')}</div>`;
+}
+function fav(){
+ const rated=steps.filter(s=>s.t==='rate').map(s=>D(s.id));
+ return `<h2>Which drawing did you like best?</h2><div class="favs">${rated.map(d=>`<button data-g="fav" data-v="${esc(d.id)}" aria-pressed="${R.fav===d.id}">${pic(d)}<div class="code">${esc(d.code)}</div></button>`).join('')}</div>
+ <div class="q" style="margin-top:22px"><p>What makes it cute?</p><textarea id="why" rows="3" placeholder="Type, or tell a helper to type for you">${esc(R.why)}</textarea></div>`;
+}
+function show(){
+ const st=steps[si],last=si===steps.length-1;
+ app.innerHTML=(st.t==='about'?about():st.t==='rate'?rate(st):st.t==='pair'?pair(st):fav())+
+  `<div class="nav"><button class="ghost" id="back">${si?'Back':'Quit'}</button><button class="btn" id="next">${last?'Finish':'Next'}</button></div>`;
+ $('#prog').style.width=(si/steps.length*100)+'%';$('#stepn').textContent=`${si+1} / ${steps.length}`;
+ refresh();window.scrollTo(0,0);
+}
+function ok(){const st=steps[si];
+ if(st.t==='about')return !!(R.age&&R.gender.length&&R.pet&&R.baby);
+ if(st.t==='rate'){const r=R.ratings[st.id];return RQ.every(q=>r[q.id]!==undefined)}
+ if(st.t==='pair')return !!R.pairs[st.key];return !!R.fav}
+function refresh(){const n=$('#next');if(n)n.disabled=!ok()}
+
+// ---------- Saving ----------
+async function put(rec){const b=db.batch();b.set(db.collection(COL.responses).doc(rec.id),rec);b.set(db.collection(COL.used).doc(rec.id),{at:rec.finishedAt||new Date().toISOString()});await b.commit()}
+function markDone(code){const d=lsGet(DONE);if(!d.includes(code)){d.push(code);lsSet(DONE,d)}}
+async function save(rec){
+ const clean=JSON.parse(JSON.stringify(rec));
+ try{await put(clean);markDone(clean.id);return 'Saved!'}catch(e){
+  if(e&&e.code==='permission-denied'){markDone(clean.id);return 'This code was already used, so these answers were not saved again.'}
+  const p=lsGet(PK);p.push(clean);lsSet(PK,p);markDone(clean.id);return 'Kept on this device for now. It will upload the next time this page opens with internet.'}
+}
+async function flush(){if(!db)return;const p=lsGet(PK);if(!p.length)return;const left=[];
+ for(const r of p){try{await put(r)}catch(e){if(!(e&&e.code==='permission-denied'))left.push(r)}}lsSet(PK,left)}
+async function finish(){
+ R.finishedAt=new Date().toISOString();view='done';
+ $('#prog').style.width='100%';$('#stepn').textContent='Done';
+ app.innerHTML=`<div class="center" style="padding:30px 0"><h1 style="color:var(--pink);font-size:52px">Thank you!</h1><div style="width:120px;margin:16px auto">${smile(5)}</div><p id="saveMsg">${practice?'Practice run: nothing was saved.':'Saving your answers…'}</p><div class="opts" style="justify-content:center"><a class="ghost" href="results.html" ${practice?'hidden':''}>See the results so far</a><button class="btn" id="again">Next person</button></div></div>`;
+ if(!practice){try{localStorage.setItem('cuteSurveyMyCode',R.id)}catch{}}
+ if(practice)return;
+ const m=await save(R),el=$('#saveMsg');if(el)el.textContent=m;
+}
+
+// ---------- Team sign-in ----------
+function signInScreen(note){
+ view='signin';$('#stepn').textContent='';
+ app.innerHTML=`<h2>Science team only</h2><p>Sign in with the Google account listed in your Firestore rules.</p>${note?`<p class="err">${esc(note)}</p>`:''}
+ <button class="btn" id="signIn">Sign in with Google</button><div class="nav"><button class="ghost" id="home">Back</button></div>`;
+}
+function whoBar(){return `<p class="note noprint">Signed in as ${esc(user.email)} · <button class="ghost small" id="signOut">Sign out</button></p>`}
+
+// ---------- Setup ----------
+function msg(t){const m=$('#setMsg');if(m)m.textContent=t}
+const dirty=()=>msg('Drawing changes not saved yet. Press "Save drawings" at the bottom.');
+function featSum(){
+ const fs=features(cfg.drawings);const box=$('#featSum');if(!box)return;
+ const base=cfg.drawings.filter(d=>!fkey(d.feature));
+ box.innerHTML=`<ul class="fs">${fs.map(f=>`<li><b>${esc(f.name)}</b>: ${f.ds.length} drawing${f.ds.length>1?'s':''} ${f.ds.length>1?'→ one "which is cuter?" question':'<span class="err">(add at least one more drawing with this feature name to make a side-by-side question)</span>'}</li>`).join('')}
+  <li><b>No feature</b> (base or combined drawings): ${base.length}</li>
+  <li><b>Full ratings:</b> ${cfg.drawings.filter(d=>d.rated).length} drawings × 6 questions</li></ul>`;
+ const dlist=$('#featList');if(dlist)dlist.innerHTML=fs.map(f=>`<option value="${esc(f.name)}">`).join('');
+}
+function card(d){return `<div class="cardv" data-id="${esc(d.id)}">${pic(d)}
+ <label class="lab">Name (only you see this)<input type="text" data-f="label" value="${esc(d.label)}"></label>
+ <label class="lab">Feature it tests<input type="text" data-f="feature" list="featList" value="${esc(d.feature)}" placeholder="e.g. Eyes. Blank for base"></label>
+ <label class="chk"><input type="checkbox" data-f="rated" ${d.rated?'checked':''}> Full ratings</label>
+ <div class="note">People see it as ${esc(d.code)}</div>
+ <label class="lab">Picture file<input type="text" data-f="src" value="${esc(d.src)}" placeholder="images/eyes_big.png"></label>
+ <div class="opts" style="margin-top:6px"><button class="ghost small" data-del>Remove</button></div></div>`}
+async function setup(){
+ if(!db)return signInScreen('The page can\'t reach Firebase right now.');
+ if(!user)return signInScreen();
+ view='setup';$('#stepn').textContent='';
+ try{const s=await db.collection(COL.codes).get();codes=s.docs.map(d=>d.id).sort();
+  const u=await db.collection(COL.used).get();usedSet=new Set(u.docs.map(d=>d.id))}
+ catch(e){return signInScreen(e&&e.code==='permission-denied'?`${user.email} isn't on the team list in your Firestore rules.`:'Could not load the team data. Try again.')}
+ if(view!=='setup')return;
+ app.innerHTML=`${whoBar()}
+ <div class="noprint">
+ <h2>Drawings</h2>
+ <p>Put every drawing in the <b>images</b> folder of the website first. Then choose the same files here: the page saves each one as <code>images/</code> plus its file name, so the names must match exactly (capital letters count).</p>
+ <p>Add a picture for each version of your character. Give drawings that test the same feature the same feature name, for example two drawings both called <b>Eyes</b>. Each feature with 2 or 3 drawings becomes a "which is cuter?" question. Leave the feature blank for the base character or a combined drawing. Tick <b>Full ratings</b> for drawings that get all six rating questions.</p>
+ <label class="drop" id="drop">+ Add drawings from your images folder<br><span class="note" style="font-weight:400">Click to choose, or drop the image files here. You can pick several at once.</span><input type="file" id="addFiles" multiple accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>
+ <div id="featSum"></div><datalist id="featList"></datalist>
+ <p id="setMsg" class="err"></p>
+ <div class="grid" id="cards">${cfg.drawings.map(card).join('')}</div>
+ <p style="margin-top:16px"><button class="btn" id="saveCfg">Save drawings</button> <span class="note">Remember to upload the same files to the images folder.</span></p>
+ </div>
+ <div class="panel" id="codePanel"></div>
+ <div class="nav"><button class="ghost" id="home">Back</button></div>`;
+ featSum();codePanel();
+ const dz=$('#drop');
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');addFiles([...e.dataTransfer.files])});
+}
+function codePanel(){
+ const box=$('#codePanel');if(!box)return;
+ const unused=codes.filter(c=>!usedSet.has(c));
+ const url=location.href.split('#')[0].split('?')[0];
+ box.innerHTML=`<div class="noprint"><h2>One-time codes</h2>
+ <p>Each person gets a code. A code works once, so nobody can answer twice. <b>${codes.length}</b> codes made, <b>${codes.length-unused.length}</b> used, <b>${unused.length}</b> left.</p>
+ <div class="opts"><label for="nCodes">Make</label><input type="number" id="nCodes" min="1" max="300" value="30"><span>new codes</span><button class="btn" id="makeCodes">Make codes</button><button class="ghost" id="printSlips" ${unused.length?'':'disabled'}>Print slips for unused codes</button></div>
+ <p id="codeSetMsg" class="err"></p>
+ <div class="codes">${codes.map(c=>`<span class="${usedSet.has(c)?'used':''}">${c}</span>`).join('')}</div></div>
+ <div class="slips" id="slips" hidden>${unused.map(c=>`<div class="slip">Cuteness survey<b>${c}</b><small>${esc(url)}</small></div>`).join('')}</div>`;
+}
+async function makeCodes(){
+ const n=Math.max(1,Math.min(300,parseInt($('#nCodes').value)||0));const have=new Set(codes),fresh=[];
+ while(fresh.length<n){let c='';for(let i=0;i<5;i++)c+=ALPH[Math.floor(Math.random()*ALPH.length)];if(!have.has(c)){have.add(c);fresh.push(c)}}
+ const m=$('#codeSetMsg');m.textContent='Saving codes…';
+ try{for(let i=0;i<fresh.length;i+=400){const b=db.batch();for(const c of fresh.slice(i,i+400))b.set(db.collection(COL.codes).doc(c),{createdAt:new Date().toISOString()});await b.commit()}
+  codes=[...codes,...fresh].sort();codePanel();$('#codeSetMsg').textContent=`Made ${fresh.length} new codes.`}
+ catch(e){m.textContent='Could not save codes: '+(e?.message||'check your Firestore rules')}
+}
+async function addFiles(files){
+ files=files.filter(f=>/^image\//.test(f.type));if(!files.length)return;
+ let n=0;
+ for(const f of files){msg(`Adding ${++n} of ${files.length}…`);
+  try{
+   cfg.drawings.push({id:newId(),code:newCode(),label:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),feature:'',src:'images/'+f.name.replace(/["'<>\s]/g,'_'),_preview:URL.createObjectURL(f),rated:true});
+   const g=$('#cards');if(g)g.insertAdjacentHTML('beforeend',card(cfg.drawings.at(-1)))}
+  catch(err){msg(`Could not add ${f.name}: ${err?.message||'please try again'}`);return}}
+ featSum();dirty();
+}
+
+// ---------- Events ----------
+app.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const id=b.id;
+ if(id==='start')return start();
+ if(id==='goSetup')return setup();
+ if(id==='home')return home();
+ if(id==='again'){try{localStorage.removeItem('cuteSurveyMyCode')}catch{}return home()}
+ if(id==='signIn'){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());setup()}catch(err){signInScreen('Sign-in did not finish: '+(err?.message||'try again'))}return}
+ if(id==='signOut'){await auth.signOut();return home()}
+ if(id==='back'){if(si){si--;show()}else home();return}
+ if(id==='next'){if(!ok())return;if(si<steps.length-1){si++;show()}else finish();return}
+ if(id==='makeCodes'){b.disabled=true;await makeCodes();return}
+ if(id==='printSlips'){$('#slips').hidden=false;setTimeout(()=>window.print(),100);return}
+ if(b.hasAttribute('data-del')){const c=b.closest('.cardv');removed.add(c.dataset.id);cfg.drawings=cfg.drawings.filter(d=>d.id!==c.dataset.id);c.remove();featSum();dirty();return}
+ if(id==='saveCfg'){b.disabled=true;msg('Saving…');try{
+   await db.collection(COL.config).doc('main').set({drawings:cfg.drawings.map(({id,code,label,feature,rated,src})=>({id,code,label,feature,rated,src:String(src||'').trim()}))});
+   msg('Saved. New surveys will use these drawings.')}catch(err){msg('Could not save: '+(err?.message||'check your Firestore rules'))}b.disabled=false;return}
+ const g=b.dataset.g;if(!g||!R)return;
+ const v=b.dataset.v,st=steps[si];
+ const single=()=>app.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(g==='age'){R.age=v;single();if(v==='3 to 6'){R.smiley=true;const s=$('#smiley');if(s)s.checked=true}}
+ else if(g==='gender'){const i=R.gender.indexOf(v);i<0?R.gender.push(v):R.gender.splice(i,1);b.setAttribute('aria-pressed',i<0);$('#gOther').hidden=!R.gender.includes('Another gender')}
+ else if(g==='pet'){R.pet=v;single()}
+ else if(g==='baby'){R.baby=v;single()}
+ else if(g.startsWith('r:')){const q=RQ.find(q=>'r:'+q.id===g);R.ratings[st.id][q.id]=q.opts?v:+v;single()}
+ else if(g==='pair'){R.pairs[st.key]={feature:st.name,choice:v,shown:st.shown,pos:st.pos};single()}
+ else if(g==='fav'){R.fav=v;single()}
+ refresh();
+});
+app.addEventListener('keydown',e=>{if(e.target.id==='code'&&e.key==='Enter'){e.preventDefault();start()}});
+app.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.id==='smiley'&&R){R.smiley=t.checked;return}
+ if(t.id==='addFiles'){const f=[...t.files];t.value='';return addFiles(f)}
+ const c=t.closest('.cardv');if(!c)return;const d=D(c.dataset.id);if(!d)return;
+ if(t.dataset.f==='rated'){d.rated=t.checked;featSum();dirty();return}
+ if(t.dataset.f==='feature'){featSum();return}
+ if(t.dataset.f==='src'){d.src=t.value.trim();delete d._preview;c.outerHTML=card(d);dirty()}
+});
+app.addEventListener('input',e=>{const t=e.target;
+ const c=t.closest&&t.closest('.cardv');
+ if(c&&(t.dataset.f==='label'||t.dataset.f==='feature'||t.dataset.f==='src')){const d=D(c.dataset.id);if(d){d[t.dataset.f]=t.value;dirty()}return}
+ if(!R)return;if(t.id==='gOtherIn')R.genderOther=t.value;if(t.id==='why')R.why=t.value});
+
+async function init(){
+ home();
+ try{if(window.firebase){firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();auth=firebase.auth();auth.onAuthStateChanged(u=>{user=u})}}catch(e){console.warn(e);db=null}
+ if(db){const timer=setTimeout(()=>{if(!ready){ready=true;status()}},10000);
+  try{const s=await db.collection(COL.config).doc('main').get();
+   if(s.exists){const x=s.data()||{};
+    cfg={drawings:(Array.isArray(x.drawings)?x.drawings:[]).filter(d=>d&&typeof d.id==='string').map(d=>({id:d.id,code:String(d.code||''),label:String(d.label||''),feature:String(d.feature||''),src:String(d.src||''),rated:!!d.rated}))}}}catch(e){console.warn(e)}
+  clearTimeout(timer)}
+ ready=true;
+ if(view==='home')home();
+ await flush();
+ if(view==='home')status();
+}
+init();
+}
+</script>
+</body></html>
